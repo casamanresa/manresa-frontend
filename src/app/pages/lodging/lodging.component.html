@@ -37,9 +37,17 @@
             <p class="text-3xl font-extrabold">$25</p>
             <p class="mt-1 text-lg text-green-100">por persona, por noche</p>
             <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+              <button
+                type="button"
+                (click)="isReservationOpen = true"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-green-900 transition hover:bg-green-50"
+              >
+                <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                Solicitar reservación
+              </button>
               <a
                 href="tel:+17872081945"
-                class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-green-900 transition hover:bg-green-50"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-green-200 px-5 py-3 font-bold text-white transition hover:bg-green-800"
               >
                 <i class="fas fa-phone" aria-hidden="true"></i>
                 787-208-1945
@@ -94,4 +102,119 @@
     [alt]="selectedPhoto.alt"
     class="max-h-full max-w-full rounded-lg object-contain"
   />
+</div>
+
+<div
+  *ngIf="isReservationOpen"
+  class="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-black/60 p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lodging-form-title"
+>
+  <div class="my-8 w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl md:p-8">
+    <div class="mb-6">
+      <h2 id="lodging-form-title" class="text-2xl font-bold text-gray-800">
+        Solicitud de hospedaje
+      </h2>
+      <p class="mt-2 text-sm text-gray-600">
+        Completa tus datos y nos comunicaremos contigo para confirmar la disponibilidad.
+      </p>
+    </div>
+
+    <form (ngSubmit)="submitReservation()" #lodgingForm="ngForm">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="lodging-first-name" class="mb-1 block font-medium text-gray-700">Nombre</label>
+          <input
+            id="lodging-first-name"
+            [(ngModel)]="reservation.firstName"
+            name="firstName"
+            required
+            autocomplete="given-name"
+            class="w-full rounded-lg border px-3 py-2"
+          />
+        </div>
+        <div>
+          <label for="lodging-last-name" class="mb-1 block font-medium text-gray-700">Apellido</label>
+          <input
+            id="lodging-last-name"
+            [(ngModel)]="reservation.lastName"
+            name="lastName"
+            required
+            autocomplete="family-name"
+            class="w-full rounded-lg border px-3 py-2"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="lodging-phone" class="mb-1 block font-medium text-gray-700">Teléfono</label>
+          <input
+            id="lodging-phone"
+            [(ngModel)]="reservation.phone"
+            name="phone"
+            type="tel"
+            required
+            autocomplete="tel"
+            class="w-full rounded-lg border px-3 py-2"
+          />
+        </div>
+        <div>
+          <label for="lodging-check-in" class="mb-1 block font-medium text-gray-700">Fecha de entrada</label>
+          <input
+            id="lodging-check-in"
+            [(ngModel)]="reservation.checkIn"
+            name="checkIn"
+            type="date"
+            [min]="minDate"
+            required
+            class="w-full rounded-lg border px-3 py-2"
+          />
+        </div>
+        <div>
+          <label for="lodging-check-out" class="mb-1 block font-medium text-gray-700">Fecha de salida</label>
+          <input
+            id="lodging-check-out"
+            [(ngModel)]="reservation.checkOut"
+            name="checkOut"
+            type="date"
+            [min]="reservation.checkIn || minDate"
+            required
+            class="w-full rounded-lg border px-3 py-2"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="lodging-guests" class="mb-1 block font-medium text-gray-700">Cantidad de huéspedes</label>
+          <input
+            id="lodging-guests"
+            [(ngModel)]="reservation.guests"
+            name="guests"
+            type="number"
+            min="1"
+            required
+            class="w-full rounded-lg border px-3 py-2"
+          />
+        </div>
+      </div>
+
+      <p class="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-900">
+        Tarifa: $25 por persona, por noche. La solicitud no garantiza la reservación hasta recibir confirmación.
+      </p>
+
+      <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <button
+          type="button"
+          (click)="closeReservation()"
+          class="rounded-lg bg-gray-200 px-5 py-2.5 font-semibold text-gray-700 hover:bg-gray-300"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          [disabled]="lodgingForm.invalid || isSubmitting"
+          class="rounded-lg bg-green-700 px-5 py-2.5 font-semibold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {{ isSubmitting ? "Enviando..." : "Enviar solicitud" }}
+        </button>
+      </div>
+    </form>
+  </div>
 </div>
