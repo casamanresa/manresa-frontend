@@ -1,0 +1,97 @@
+<main class="bg-gray-50 pb-16 pt-24">
+  <section class="px-4 py-10">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-10 text-center">
+        <p class="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-green-700">
+          Hospedaje en Aibonito
+        </p>
+        <h1 class="text-4xl font-extrabold text-gray-800 md:text-5xl">
+          Hospédate en Casa Manresa
+        </h1>
+        <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-gray-600">
+          Disfruta de un ambiente tranquilo y rodeado de naturaleza.
+          Nuestro hospedaje está disponible durante todo el año, sujeto a disponibilidad.
+        </p>
+      </div>
+
+      <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+        <button
+          type="button"
+          class="group mx-auto block w-full max-w-md cursor-zoom-in overflow-hidden rounded-2xl shadow-xl"
+          (click)="selectedPhoto = {
+            src: 'assets/hospederia-casa-manresa.png',
+            alt: 'Anuncio de hospedería de Casa Manresa',
+            label: 'Información de hospedaje'
+          }"
+          aria-label="Ampliar información de hospedaje"
+        >
+          <img
+            src="assets/hospederia-casa-manresa.png"
+            alt="Hospedería en Casa Manresa por $25 por persona por noche"
+            class="h-auto w-full transition duration-300 group-hover:scale-[1.02]"
+          />
+        </button>
+
+        <div>
+          <div class="mb-6 rounded-2xl bg-green-900 p-6 text-white shadow-lg md:p-8">
+            <p class="text-3xl font-extrabold">$25</p>
+            <p class="mt-1 text-lg text-green-100">por persona, por noche</p>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="tel:+17872081945"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-green-900 transition hover:bg-green-50"
+              >
+                <i class="fas fa-phone" aria-hidden="true"></i>
+                787-208-1945
+              </a>
+              <a
+                href="https://maps.google.com/?q=Carr.+162+Km+7.1+Bo.+Pasto+Aibonito+Puerto+Rico"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-green-200 px-5 py-3 font-bold text-white transition hover:bg-green-800"
+              >
+                <i class="fas fa-location-dot" aria-hidden="true"></i>
+                Ver ubicación
+              </a>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <button
+              *ngFor="let photo of photos"
+              type="button"
+              class="group relative overflow-hidden rounded-2xl bg-gray-200 text-left shadow-md"
+              [ngClass]="{ 'sm:col-span-2': photo.label === 'Casa Manresa' }"
+              (click)="selectedPhoto = photo"
+              [attr.aria-label]="'Ampliar foto: ' + photo.label"
+            >
+              <img
+                [src]="photo.src"
+                [alt]="photo.alt"
+                class="h-64 w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-4 pt-10 font-semibold text-white">
+                {{ photo.label }}
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div
+  *ngIf="selectedPhoto"
+  class="fixed inset-0 z-[60] flex cursor-zoom-out items-center justify-center bg-black/90 p-4"
+  (click)="closePhoto()"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="selectedPhoto.label + ' ampliada'"
+>
+  <img
+    [src]="selectedPhoto.src"
+    [alt]="selectedPhoto.alt"
+    class="max-h-full max-w-full rounded-lg object-contain"
+  />
+</div>

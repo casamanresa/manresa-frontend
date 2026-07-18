@@ -35,6 +35,12 @@
                     </a>
                 </li>
                 <li>
+                    <a routerLink="/hospedaje" routerLinkActive="text-red-600 border-b-2 border-red-600"
+                        class="text-gray-700 hover:text-red-600 transition-all duration-200 pb-1">
+                        Hospedaje
+                    </a>
+                </li>
+                <li>
                     <a routerLink="/contact" routerLinkActive="text-red-600 border-b-2 border-red-600"
                         class="text-gray-700 hover:text-red-600 transition-all duration-200 pb-1">
                         Contáctanos
@@ -65,6 +71,10 @@
             <li>
                 <a routerLink="/eventos" (click)="isMenuOpen = false"
                     class="text-gray-700 hover:text-red-600 transition">Eventos</a>
+            </li>
+            <li>
+                <a routerLink="/hospedaje" (click)="isMenuOpen = false"
+                    class="text-gray-700 hover:text-red-600 transition">Hospedaje</a>
             </li>
             <li>
                 <a routerLink="/contact" (click)="isMenuOpen = false"

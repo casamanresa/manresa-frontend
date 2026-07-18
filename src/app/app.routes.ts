@@ -8,6 +8,7 @@ import { RegisterComponent } from './shared/register/register.component';
 import { UsersComponent } from './shared/users/users.component';
 import { ContactComponent } from './pages/contact/contact.component';
 import { EventsComponent } from './pages/events-component/events-component.component';
+import { LodgingComponent } from './pages/lodging/lodging.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -18,6 +19,7 @@ export const routes: Routes = [
   { path: 'usuarios', component: UsersComponent },
   { path: 'contact', component: ContactComponent },
   { path: 'eventos', component: EventsComponent },
+  { path: 'hospedaje', component: LodgingComponent },
 ];
 
 @NgModule({

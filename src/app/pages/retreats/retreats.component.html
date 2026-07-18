@@ -1,16 +1,16 @@
 <!-- Calendario -->
 <section class="bg-white py-16 px-4 md:px-8 text-center">
   <h2 class="text-3xl font-extrabold text-gray-800 mt-6 mb-6">
-    Calendario de Retiros 2025
+    Calendario de Retiros 2026
   </h2>
   <img
-    src="assets/calendario.jpeg"
-    alt="Calendario de Retiros Casa Manresa 2025"
-    (dblclick)="openZoomModal()"
+    src="assets/calendario-2026.jpeg"
+    alt="Calendario de Retiros Casa Manresa 2026"
+    (click)="openZoomModal()"
     class="rounded-lg shadow-lg mx-auto max-w-full md:max-w-4xl transform transition-transform duration-300 hover:scale-110 cursor-zoom-in"
   />
   <p class="text-sm text-gray-500 mt-4">
-    Haz doble clic en la imagen para ampliarla.
+    Haz clic en la imagen para ampliarla.
   </p>
 </section>
 
@@ -20,7 +20,7 @@
   class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50"
 >
   <img
-    src="assets/calendario.jpeg"
+    src="assets/calendario-2026.jpeg"
     alt="Zoom Calendario"
     class="max-w-full max-h-full object-contain rounded-lg shadow-lg cursor-zoom-out"
     (click)="closeZoomModal()"
@@ -56,7 +56,7 @@
             <!-- RESERVAR (DISPONIBLE) -> in-app reservation (no payment) -->
             <button
               *ngIf="
-                item.name.trim().toUpperCase() === 'DISPONIBLE' &&
+                isAvailable(item.name) &&
                 isFutureDate(month.name, item.date)
               "
               (click)="openReserveForm(month.name, item.date)"
@@ -68,7 +68,7 @@
             <!-- INFORMACIÓN (otros retiros vigentes) -->
             <button
               *ngIf="
-                item.name.trim().toUpperCase() !== 'DISPONIBLE' &&
+                !isAvailable(item.name) &&
                 !item.name.includes('CERRADO') &&
                 !item.name.includes('RESERVADA') &&
                 isFutureDate(month.name, item.date)

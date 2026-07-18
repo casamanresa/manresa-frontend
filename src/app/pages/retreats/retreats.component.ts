@@ -90,7 +90,7 @@ export class RetreatsComponent {
 
   isFutureDate(monthName: string, dateRange: string): boolean {
     const today = new Date();
-    const year = 2025;
+    const year = 2026;
     const monthMap: { [k: string]: number } = {
       Enero: 0,
       Febrero: 1,
@@ -116,6 +116,10 @@ export class RetreatsComponent {
   }
 
   // Normal registration (may pay)
+  isAvailable(activityName: string): boolean {
+    return activityName.trim().toUpperCase().startsWith("DISPONIBLE");
+  }
+
   openRegistrationForm(retreatName: string) {
     this.selectedRetreat = retreatName;
     this.isReserveFlow = false;
@@ -222,7 +226,7 @@ export class RetreatsComponent {
     return name === "Todo Incluido para Jóvenes" ? "Snacks" : "Almuerzo y Cena";
   }
   getRetreatPrice(name: string): string {
-    return name === "Todo Incluido para Jóvenes" ? "80" : "90";
+    return "90";
   }
   getRetreatVideo(name: string): SafeResourceUrl | null {
     const vids: Record<string, string> = {
@@ -245,7 +249,7 @@ export class RetreatsComponent {
       "https://docs.google.com/forms/d/e/1FAIpQLSc4h-aFiOB8Z-WZ0_GGtib_60lBOGoHQCWHLAFnMA6TUAt9iw/viewform?usp=pp_url";
     const fieldId = "entry.1855857392";
     let label = activityName.trim();
-    if (label.toUpperCase() === "DISPONIBLE") {
+    if (label.toUpperCase().startsWith("DISPONIBLE")) {
       label = `Reservar para ${monthName.toLowerCase()} ${dateRange}`;
     }
     return `${baseUrl}&${fieldId}=${encodeURIComponent(label)}`;
