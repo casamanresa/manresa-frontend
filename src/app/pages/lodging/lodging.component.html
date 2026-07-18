@@ -36,18 +36,18 @@
           <div class="mb-6 rounded-2xl bg-green-900 p-6 text-white shadow-lg md:p-8">
             <p class="text-3xl font-extrabold">$25</p>
             <p class="mt-1 text-lg text-green-100">por persona, por noche</p>
-            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <div class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <button
                 type="button"
                 (click)="isReservationOpen = true"
-                class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-green-900 transition hover:bg-green-50"
+                class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-3 text-sm font-bold text-green-900 transition hover:bg-green-50"
               >
                 <i class="fas fa-calendar-check" aria-hidden="true"></i>
-                Solicitar reservación
+                Reservar hospedaje
               </button>
               <a
                 href="tel:+17872081945"
-                class="inline-flex items-center justify-center gap-2 rounded-full border border-green-200 px-5 py-3 font-bold text-white transition hover:bg-green-800"
+                class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-green-200 px-4 py-3 text-sm font-bold text-white transition hover:bg-green-800"
               >
                 <i class="fas fa-phone" aria-hidden="true"></i>
                 787-208-1945
@@ -56,7 +56,7 @@
                 href="https://maps.google.com/?q=Carr.+162+Km+7.1+Bo.+Pasto+Aibonito+Puerto+Rico"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 rounded-full border border-green-200 px-5 py-3 font-bold text-white transition hover:bg-green-800"
+                class="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-green-200 px-4 py-3 text-sm font-bold text-white transition hover:bg-green-800 sm:col-span-2 xl:col-span-1"
               >
                 <i class="fas fa-location-dot" aria-hidden="true"></i>
                 Ver ubicación
