@@ -186,13 +186,56 @@
           <input
             id="lodging-guests"
             [(ngModel)]="reservation.guests"
+            (ngModelChange)="updateGuestCount($event)"
             name="guests"
             type="number"
             min="1"
+            max="20"
             required
             class="w-full rounded-lg border px-3 py-2"
           />
         </div>
+
+        <fieldset class="sm:col-span-2">
+          <legend class="mb-3 font-semibold text-gray-800">
+            Nombre y edad de cada huésped
+          </legend>
+          <div class="space-y-3">
+            <div
+              *ngFor="let guest of guests; let i = index"
+              class="grid gap-3 rounded-lg border bg-gray-50 p-3 sm:grid-cols-[1fr_8rem]"
+            >
+              <div>
+                <label [for]="'guest-name-' + i" class="mb-1 block text-sm font-medium text-gray-700">
+                  Huésped {{ i + 1 }}
+                </label>
+                <input
+                  [id]="'guest-name-' + i"
+                  [(ngModel)]="guest.name"
+                  [name]="'guestName' + i"
+                  placeholder="Nombre completo"
+                  required
+                  class="w-full rounded-lg border bg-white px-3 py-2"
+                />
+              </div>
+              <div>
+                <label [for]="'guest-age-' + i" class="mb-1 block text-sm font-medium text-gray-700">
+                  Edad
+                </label>
+                <input
+                  [id]="'guest-age-' + i"
+                  [(ngModel)]="guest.age"
+                  [name]="'guestAge' + i"
+                  type="number"
+                  min="0"
+                  max="120"
+                  required
+                  class="w-full rounded-lg border bg-white px-3 py-2"
+                />
+              </div>
+            </div>
+          </div>
+        </fieldset>
       </div>
 
       <p class="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-900">

@@ -8,6 +8,11 @@ interface LodgingPhoto {
   label: string;
 }
 
+interface Guest {
+  name: string;
+  age: number | null;
+}
+
 @Component({
   selector: "app-lodging",
   standalone: true,
@@ -17,14 +22,14 @@ interface LodgingPhoto {
 })
 export class LodgingComponent {
   private readonly FORM_ACTION =
-    "https://docs.google.com/forms/d/e/1FAIpQLSfS4XhXksIrcM1-W1rYybuGz2UqAg8cz85To8bh_Kmft-_zgA/formResponse";
-  private readonly ENTRY_RETIRO = "entry.2129786749";
-  private readonly ENTRY_NOMBRE = "entry.1425162988";
-  private readonly ENTRY_APELLIDO = "entry.1174275998";
-  private readonly ENTRY_EDAD = "entry.914659150";
-  private readonly ENTRY_TELEFONO = "entry.1490531259";
-  private readonly ENTRY_PAGARA = "entry.548100476";
-  private readonly ENTRY_PRECIO = "entry.2137962994";
+    "https://docs.google.com/forms/d/e/1FAIpQLSd20z5HEO9DrY8ZK2zvwej63x_QUaAynIwywT2RVPHT3jfWmQ/formResponse";
+  private readonly ENTRY_NOMBRE = "entry.1538883698";
+  private readonly ENTRY_APELLIDO = "entry.1927716548";
+  private readonly ENTRY_TELEFONO = "entry.1682951428";
+  private readonly ENTRY_ENTRADA = "entry.2033341250";
+  private readonly ENTRY_SALIDA = "entry.926327680";
+  private readonly ENTRY_CANTIDAD = "entry.2076912046";
+  private readonly ENTRY_HUESPEDES = "entry.962336681";
 
   selectedPhoto: LodgingPhoto | null = null;
   isReservationOpen = false;
@@ -38,6 +43,7 @@ export class LodgingComponent {
     checkOut: "",
     guests: 1,
   };
+  guests: Guest[] = [{ name: "", age: null }];
 
   photos: LodgingPhoto[] = [
     {
@@ -71,21 +77,49 @@ export class LodgingComponent {
     this.isReservationOpen = false;
   }
 
+  updateGuestCount(value: number | string): void {
+    const count = Math.max(1, Math.min(20, Number(value) || 1));
+    this.reservation.guests = count;
+
+    while (this.guests.length < count) {
+      this.guests.push({ name: "", age: null });
+    }
+    if (this.guests.length > count) {
+      this.guests = this.guests.slice(0, count);
+    }
+  }
+
+  private appendDate(
+    formData: FormData,
+    entry: string,
+    isoDate: string
+  ): void {
+    const [year, month, day] = isoDate.split("-");
+    formData.append(`${entry}_year`, year);
+    formData.append(`${entry}_month`, month);
+    formData.append(`${entry}_day`, day);
+  }
+
   submitReservation(): void {
     if (this.isSubmitting) return;
 
     this.isSubmitting = true;
-    const details =
-      `Hospedaje: ${this.reservation.checkIn} al ${this.reservation.checkOut}` +
-      ` · ${this.reservation.guests} huésped(es)`;
     const formData = new FormData();
-    formData.append(this.ENTRY_RETIRO, details);
     formData.append(this.ENTRY_NOMBRE, this.reservation.firstName);
     formData.append(this.ENTRY_APELLIDO, this.reservation.lastName);
-    formData.append(this.ENTRY_EDAD, "No aplica");
     formData.append(this.ENTRY_TELEFONO, this.reservation.phone);
-    formData.append(this.ENTRY_PAGARA, "No");
-    formData.append(this.ENTRY_PRECIO, "$25 por persona por noche");
+    this.appendDate(formData, this.ENTRY_ENTRADA, this.reservation.checkIn);
+    this.appendDate(formData, this.ENTRY_SALIDA, this.reservation.checkOut);
+    formData.append(this.ENTRY_CANTIDAD, String(this.reservation.guests));
+    formData.append(
+      this.ENTRY_HUESPEDES,
+      this.guests
+        .map(
+          (guest, index) =>
+            `${index + 1}. ${guest.name.trim()} — ${guest.age} años`
+        )
+        .join("\n")
+    );
 
     fetch(this.FORM_ACTION, {
       method: "POST",
@@ -105,6 +139,7 @@ export class LodgingComponent {
           checkOut: "",
           guests: 1,
         };
+        this.guests = [{ name: "", age: null }];
       })
       .catch(() => {
         alert("No se pudo enviar la solicitud. Intenta nuevamente.");
