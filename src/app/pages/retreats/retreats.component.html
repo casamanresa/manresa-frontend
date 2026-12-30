@@ -64,6 +64,31 @@
   </p>
 </section>
 
+<!-- Resumen informativo de 2027 -->
+<section aria-labelledby="resumen-2027" class="bg-gray-50 py-12 px-4 md:px-8">
+  <div class="max-w-4xl mx-auto">
+    <h3 id="resumen-2027" class="text-2xl font-bold text-gray-800 mb-2">Resumen por mes de 2027</h3>
+    <p class="text-gray-600 mb-6">
+      Confirma las fechas y la disponibilidad con Casa Manresa. Por ahora, esta
+      página no admite reservas ni inscripciones para 2027.
+    </p>
+
+    <div *ngFor="let month of summary2027" class="mb-10">
+      <h4 class="text-xl font-semibold text-red-600 mb-2">{{ month.month }}</h4>
+      <ul class="list-disc pl-6 text-gray-700 space-y-2">
+        <li
+          *ngFor="let entry of month.entries"
+          class="flex items-center justify-between space-y-0"
+        >
+          <div class="flex items-center space-x-2">
+            <span>{{ entry.date }}: {{ entry.description }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- Resumen por mes -->
 <section class="bg-gray-50 py-12 px-4 md:px-8">
   <div class="max-w-4xl mx-auto">

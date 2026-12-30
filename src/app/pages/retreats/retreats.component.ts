@@ -6,6 +6,7 @@ import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { HttpClient } from "@angular/common/http";
 import { AthMovilService } from "../../services/ath-movil.service";
 import { RETREATS, RetreatMonth } from "./retreats.data";
+import { SUMMARY_2027 } from "./retreats-2027.data";
 
 @Component({
   selector: "app-retreats",
@@ -14,6 +15,8 @@ import { RETREATS, RetreatMonth } from "./retreats.data";
   styleUrl: "./retreats.component.scss",
 })
 export class RetreatsComponent {
+  readonly summary2027 = SUMMARY_2027;
+
   // === Google Form config (goes to your linked Sheet) ===
   private FORM_ACTION =
     "https://docs.google.com/forms/d/e/1FAIpQLSfS4XhXksIrcM1-W1rYybuGz2UqAg8cz85To8bh_Kmft-_zgA/formResponse";
