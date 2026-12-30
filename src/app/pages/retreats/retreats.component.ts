@@ -36,9 +36,24 @@ export class RetreatsComponent {
   isInfoModalOpen = false;
   isRegistrationFormOpen = false;
   isQRModalOpen = false;
-  isZoomOpen = false;
   isReserveFlow = false;
   isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+  readonly calendarImages = [
+    {
+      src: "assets/manresa-2027-portada.jpeg",
+      alt: "Portada del calendario de retiros 2027 de Casa Manresa",
+      width: 1010,
+      height: 506,
+    },
+    {
+      src: "assets/manresa-2027-calendario.jpeg",
+      alt: "Calendario de retiros de Casa Manresa, enero a diciembre de 2027",
+      width: 1005,
+      height: 509,
+    },
+  ];
+  private zoomDialog?: HTMLDialogElement;
 
   selectedRetreat = "";
   formData = {
@@ -67,16 +82,22 @@ export class RetreatsComponent {
     this.resetForm();
   }
 
-  openZoomModal() {
-    this.isZoomOpen = true;
-    history.pushState(null, "");
+  openZoomModal(dialog: HTMLDialogElement) {
+    dialog.showModal();
+    this.zoomDialog = dialog;
+    history.pushState({ ...history.state, retreatZoom: true }, "");
   }
+
   closeZoomModal() {
-    this.isZoomOpen = false;
-    if (history.state !== null) this.location.back();
+    this.zoomDialog?.close();
+    this.zoomDialog = undefined;
+    if (history.state?.retreatZoom) this.location.back();
   }
-  @HostListener("window:popstate", ["$event"]) onPopState() {
-    if (this.isZoomOpen) this.isZoomOpen = false;
+
+  @HostListener("window:popstate")
+  onPopState() {
+    this.zoomDialog?.close();
+    this.zoomDialog = undefined;
   }
 
   openInfoModal(retreatName: string) {

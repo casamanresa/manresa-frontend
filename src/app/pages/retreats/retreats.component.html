@@ -1,36 +1,77 @@
 <!-- Calendario -->
 <section class="bg-white py-16 px-4 md:px-8 text-center">
   <h2 class="text-3xl font-extrabold text-gray-800 mt-6 mb-6">
-    Calendario de Retiros 2026
+    Calendario de Retiros 2027
   </h2>
-  <img
-    src="assets/calendario-2026.jpeg"
-    alt="Calendario de Retiros Casa Manresa 2026"
-    (click)="openZoomModal()"
-    class="rounded-lg shadow-lg mx-auto max-w-full md:max-w-4xl transform transition-transform duration-300 hover:scale-110 cursor-zoom-in"
-  />
+  <div class="mx-auto grid max-w-4xl gap-6">
+    <ng-container *ngFor="let image of calendarImages">
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        [attr.aria-label]="'Ampliar imagen. ' + image.alt"
+        (click)="openZoomModal(zoom)"
+        class="min-w-0 rounded-lg shadow-lg transition-transform duration-300 motion-safe:lg:hover:scale-110 cursor-zoom-in"
+      >
+        <img
+          [src]="image.src"
+          [alt]="image.alt"
+          [width]="image.width"
+          [height]="image.height"
+          class="w-full h-auto rounded-lg"
+        />
+      </button>
+
+      <dialog
+        #zoom
+        [attr.aria-label]="image.alt"
+        (cancel)="$event.preventDefault(); closeZoomModal()"
+        class="m-auto max-w-full max-h-full bg-transparent p-0 text-white backdrop:bg-black/80"
+      >
+        <button
+          type="button"
+          (click)="closeZoomModal()"
+          class="block mx-auto cursor-zoom-out"
+          aria-label="Cerrar ampliación"
+        >
+          <img
+            [src]="image.src"
+            [alt]="image.alt"
+            class="max-w-full max-h-[calc(100dvh-5rem)] h-auto object-contain rounded-lg shadow-lg"
+          />
+        </button>
+        <div class="flex items-center justify-center gap-6 mt-3">
+          <a
+            [href]="image.src"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline"
+          >
+            Ver tamaño original
+          </a>
+          <button
+            type="button"
+            (click)="closeZoomModal()"
+            class="px-4 py-2 rounded bg-white text-gray-800"
+          >
+            Cerrar
+          </button>
+        </div>
+      </dialog>
+    </ng-container>
+  </div>
   <p class="text-sm text-gray-500 mt-4">
-    Haz clic en la imagen para ampliarla.
+    Selecciona una imagen para ampliarla.
   </p>
 </section>
-
-<!-- Zoom -->
-<div
-  *ngIf="isZoomOpen"
-  class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50"
->
-  <img
-    src="assets/calendario-2026.jpeg"
-    alt="Zoom Calendario"
-    class="max-w-full max-h-full object-contain rounded-lg shadow-lg cursor-zoom-out"
-    (click)="closeZoomModal()"
-  />
-</div>
 
 <!-- Resumen por mes -->
 <section class="bg-gray-50 py-12 px-4 md:px-8">
   <div class="max-w-4xl mx-auto">
-    <h3 class="text-2xl font-bold text-gray-800 mb-6">Resumen por Mes</h3>
+    <h3 class="text-2xl font-bold text-gray-800 mb-2">Resumen por mes de 2026</h3>
+    <p class="text-gray-600 mb-6">
+      Las fechas y reservas de esta sección corresponden a 2026. Para consultar
+      las fechas de 2027, amplía el calendario de arriba.
+    </p>
 
     <div *ngFor="let month of retreats" class="mb-10">
       <h4 class="text-xl font-semibold text-red-600 mb-2">{{ month.name }}</h4>
